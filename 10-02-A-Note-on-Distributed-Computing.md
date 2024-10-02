@@ -13,6 +13,6 @@
 
 #### Discussion summary for Q2
 
-### Q3: Is distributed memory access still as much of a problem today?
+### Q3
 
 #### Discussion summary for Q3
