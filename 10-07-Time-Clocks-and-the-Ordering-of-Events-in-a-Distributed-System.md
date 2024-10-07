@@ -1,0 +1,47 @@
+# Discussion for: Leslie Lamport, "Time, Clocks, and the Ordering of Events in a Distributed System" (CACM 1978)
+
+## Paper overview
+
+[to be filled in by scribes]
+
+## Discussion questions
+
+### Q1
+
+This paper has a section called "Ordering the Events Totally" that contains several distinct ideas.  If you were to insert a few more section headings to break up this section into chunks and make the paper easier to digest, what would those headings be?
+
+#### Discussion summary for Q1
+
+[to be filled in by scribes]
+
+### Q2
+
+(question contributed by Hamed Tangestanizadeh)
+
+The paper introduces the concept of logical clocks to synchronize events in distributed systems, ensuring a consistent ordering of events based on causality. However, the solution does not account for system failures or message loss, which are common in real-world distributed systems. How do you think the use of logical clocks would fare in modern large-scale distributed systems like cloud infrastructure, where node failures, network delays, and message losses are inevitable? What extensions or additional mechanisms would you propose to address these challenges while maintaining consistent event ordering?
+
+#### Discussion summary for Q2
+
+[to be filled in by scribes]
+
+### Q3
+
+This paper defines the happens-before relation on *events*, which is the same definition of happens-before that we talked about in class.  However, one can also define a happens-before relation on *messages*.  There's a clue about this in the paper ("we identify a message with the event of sending it"), but not a complete definition.  How could one define a happens-before relation on messages?  (Hint: There should be three parts to the definition, just like for events.)
+
+### Discussion summary for Q3
+
+[to be filled in by scribes]
+
+### Q4 (optional; only do this if you have time)
+
+Decades after this paper was published, Lamport [wrote](http://lamport.azurewebsites.net/pubs/pubs.html#time-clocks):
+
+> So, I wrote this paper, which is about how to implement an arbitrary distributed state machine.  As an illustration, I used the simplest example of a distributed system I could think of--a distributed mutual exclusion algorithm. 
+> 
+> This is my most often cited paper.  Many computer scientists claim to have read it.  But I have rarely encountered anyone who was aware that the paper said anything about state machines.  People seem to think that it is about either the causality relation on events in a distributed system or the distributed mutual exclusion problem.  People have insisted that there is nothing about state machines in the paper.  I've even had to go back and reread it to convince myself that I really did remember what I had written.
+
+Lamport's own take on what is important and memorable about this paper is not the part of the paper that most readers seem to find important and memorable.  Why do you think this is the case?
+
+#### Discussion summary for Q4 (if we get to it)
+
+[to be filled in by scribes, if we get to it]
