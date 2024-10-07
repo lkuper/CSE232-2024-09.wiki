@@ -28,7 +28,7 @@ The paper introduces the concept of logical clocks to synchronize events in dist
 
 This paper defines the happens-before relation on *events*, which is the same definition of happens-before that we talked about in class.  However, one can also define a happens-before relation on *messages*.  There's a clue about this in the paper ("we identify a message with the event of sending it"), but not a complete definition.  How could one define a happens-before relation on messages?  (Hint: There should be three parts to the definition, just like for events.)
 
-### Discussion summary for Q3
+#### Discussion summary for Q3
 
 [to be filled in by scribes]
 
