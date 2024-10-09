@@ -28,13 +28,13 @@ In 1994 (when this paper was published), Waldo et al. wrote:
 
 ### Q3: What does "concurrency" mean?
 
-(question contributed by Gurpreet Dillon)
+(question contributed by Gurpreet Dhillon)
 
 In page 8 on concurrency, the paper states “distributed objects by their nature must handle concurrent method invocations.” and “since dealing with concurrency can take place only by passing information from one object to another through the agency of the interface.” What does concurrency exactly mean in the context of distributed computing? I understand in local computing, it is the notion of two or more processes going back and forth on a core. In a distributed context, a single component must be handling multiple tasks simultaneously, and then it gets more challenging in a distributed nature where we have more than one component. So is concurrency in distributed systems the idea of a collective group of distributed objects going back and forth between invocations simultaneously, operating as one unit? What is your definition or understanding of concurrency in distributed computing (maybe give an example)?
 
 #### Discussion summary for Q3
 
-[to be filled in by scribes]
+Traditionally, concurrency is the handling of independent tasks at the same time, where tasks can overlap and occur simultaneously. It is about how to share computing resources among different processes while concurrency in distributed systems is about how to handle conflicts when multiple requests are sent to the same object. In the context of distributed computing, concurrency is the ordering of events that could happen. In a distributed system, there is non-determinism in the order in which things are happening. 
 
 ### Q4: How might replicated objects reveal that they are replicated?
 
