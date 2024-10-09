@@ -12,7 +12,9 @@ What do Waldo et al. say are the major differences between local computing and d
 
 #### Discussion summary for Q1
 
-[to be filled in by scribes]
+Concurrency and partial failure are emphasized as the most fundamental challenges in distributed systems because these problems occur more frequently and require careful reasoning compared to local computing. Latency is considered the least fundamental, as it's more easily predictable but still introduces complications, especially when dealing with multiple requests and queuing.
+
+Additionally, memory access also emerges as a crucial consideration due to the need for new handling techniques in distributed systems.
 
 ### Q2: Has latency gotten better since 1994?
 
@@ -24,7 +26,11 @@ In 1994 (when this paper was published), Waldo et al. wrote:
 
 #### Discussion summary for Q2
 
-[to be filled in by scribes]
+Latency improvements over the past 30 years have varied significantly between local and remote operations. Local computation has seen considerable speed gains, largely due to advancements in multi-core processors, memory hierarchies, and faster hardware. Disk I/O, for example, has improved dramatically. However, network latency, particularly over long distances, has not seen the same degree of improvement, constrained by the physical limits of communication mediums like fiber optics and the speed of light.
+
+Remote communication over commodity networks has seen some improvement, but latency on LANs or across global networks remains largely unchanged. This stagnation in network latency is due to physical limitations that are difficult to overcome with hardware alone.
+
+Waldo et al.'s 1994 prediction was largely correct: the disparity between local and remote latency has grown rather than decreased. As hardware approaches its limits, the focus has shifted toward software optimizations, but physical distance will always introduce a latency bottleneck that cannot be completely eliminated. Thus, even if local and remote latency were equalized, it would still be unwise to treat them as functionally equivalent.
 
 ### Q3: What does "concurrency" mean?
 
