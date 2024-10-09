@@ -2,7 +2,7 @@
 
 ## Paper overview
 
-[to be filled in by scribes]
+This paper aims to discuss and distinguish the fundamental differences between local and distributed systems, in the context of computing. When designing distributed systems, there arise several problems that we did not have to think about with local machines, namely latency, memory access, concurrency, and partial failure. The authors challenge the existing assumption that objects in distributed systems can be treated just like objects in local machines, moving towards the conclusion that novel data structures must be created to serve the needs of the distributed systems and address the challenges mentioned previously. These robust design decisions are the key towards building scalable systems and cannot be ignored. One example of a key difference is the use of memory pointers; certain pointers are valid for a local address space but would not be valid for another remote machine, thus creating a need for a global object. Similarly, local machines operate with limited latency, but when dealing with distributed systems, we now need to consider the latency provided by the network. As such, we need to create a new set of assumptions and implement various controls like timeouts when designing distributed systems.
 
 ## Discussion questions
 
