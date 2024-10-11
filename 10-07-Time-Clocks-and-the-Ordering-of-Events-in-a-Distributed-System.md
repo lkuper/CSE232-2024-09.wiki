@@ -5,7 +5,7 @@
 &nbsp; &nbsp; The paper addresses the challenge of ordering events in asynchronous, distributed systems with unsynchronized clocks. It introduces the **"happens-before" relation** to define a partial ordering of events and extends it using **logical clocks** to create a total ordering, helping to resolve synchronization issues. Furthermore, Lamport demonstrates how the total ordering can be used to facilitate the mutual exclusion problem by ensuring a consistent event sequence across processes. However, the solution has limitations, such as low fault tolerance in failure scenarios and reliance on ideal behavior from processes. 
 
 
-> For refenrence, the "happens before" relation is defined as follows in the paper: <br>
+> For reference, the "happens before" relation is defined as follows in the paper: <br>
 > 1. If a and b are events in the same process, then a -> b
 > 2. If a is the sending of a message by once process and b is the receipt of the same message by another process, then a -> b
 > 3. If a -> b and b -> c, then a -> c <br>
@@ -26,7 +26,7 @@ This paper has a section called "Ordering the Events Totally" that contains seve
   	- include visualization to help readers understand
   - Algorithms, conditions and assumptions for total ordering (request queues for implementation)
 
-
+---
 ### Q2
 
 (question contributed by Hamed Tangestanizadeh)
@@ -41,7 +41,7 @@ When a node fails or dies, the system can suffer from the loss of critical infor
 
 To address these issues, more reliable protocols, such TCP network protocols which provide affirmations, may be used. However, this is not a complete solution as acknowledgements may not always arrive and timeouts are not an accurate representation of system failure. 
 
-
+---
 ### Q3
 
 This paper defines the happens-before relation on *events*, which is the same definition of happens-before that we talked about in class.  However, one can also define a happens-before relation on *messages*.  There's a clue about this in the paper ("we identify a message with the event of sending it"), but not a complete definition.  How could one define a happens-before relation on messages?  (Hint: There should be three parts to the definition, just like for events.)
@@ -50,6 +50,7 @@ This paper defines the happens-before relation on *events*, which is the same de
 
 [to be filled in by scribes]
 
+---
 ### Q4 (optional; only do this if you have time)
 
 Decades after this paper was published, Lamport [wrote](http://lamport.azurewebsites.net/pubs/pubs.html#time-clocks):
