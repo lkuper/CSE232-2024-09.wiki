@@ -2,7 +2,15 @@
 
 ## Paper overview
 
-[to be filled in by scribes]
+&nbsp; &nbsp; The paper addresses the challenge of ordering events in asynchronous, distributed systems with unsynchronized clocks. It introduces the **"happens-before" relation** to define a partial ordering of events and extends it using **logical clocks** to create a total ordering, helping to resolve synchronization issues. Furthermore, Lamport demonstrates how the total ordering can be used to facilitate the mutual exclusion problem by ensuring a consistent event sequence across processes. However, the solution has limitations, such as low fault tolerance in failure scenarios and reliance on ideal behavior from processes. 
+
+
+> For refenrence, the "happens before" relation is defined as follows in the paper: <br>
+> 1. If a and b are events in the same process, then a -> b
+> 2. If a is the sending of a message by once process and b is the receipt of the same message by another process, then a -> b
+> 3. If a -> b and b -> c, then a -> c <br>
+> Two distinct events a and b are said to be concurrent if neither a -> b nor b -> a.
+
 
 ## Discussion questions
 
@@ -12,7 +20,12 @@ This paper has a section called "Ordering the Events Totally" that contains seve
 
 #### Discussion summary for Q1
 
-[to be filled in by scribes]
+- The section called “Ordering the Events Totally” could be split into smaller sections as below:
+  - Definition and the need for total ordering
+  - Mutual exclusion example
+  	- include visualization to help readers understand
+  - Algorithms, conditions and assumptions for total ordering (request queues for implementation)
+
 
 ### Q2
 
