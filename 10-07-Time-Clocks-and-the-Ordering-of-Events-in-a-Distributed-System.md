@@ -35,7 +35,12 @@ The paper introduces the concept of logical clocks to synchronize events in dist
 
 #### Discussion summary for Q2
 
-[to be filled in by scribes]
+Logical clocks, while useful for tracking events, often lack the precision needed to establish the exact ordering of events across large networks of nodes. As we transition to modern, large-scale distributed systems, factors like node failures, network delays, and message losses introduce substantial communication and processing overhead. Fault-tolerant protocols are essential to address these challenges and maintain system reliability.
+
+When a node fails or dies, the system can suffer from the loss of critical information that the node was responsible for. This can result in incomplete data or missing chunks of computation that are needed for the system to function correctly. Recovering from such failures requires mechanisms to detect the missing data, redistribute tasks, or restore state, all of which increase the system's complexity. Without appropriate fault tolerance measures in place, the failure of a single node could cascade into larger system failures, disrupting the overall consistency and integrity of the entire system.
+
+To address these issues, more reliable protocols, such TCP network protocols which provide affirmations, may be used. However, this is not a complete solution as acknowledgements may not always arrive and timeouts are not an accurate representation of system failure. 
+
 
 ### Q3
 
