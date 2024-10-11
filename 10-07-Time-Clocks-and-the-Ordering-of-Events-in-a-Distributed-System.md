@@ -48,7 +48,12 @@ This paper defines the happens-before relation on *events*, which is the same de
 
 #### Discussion summary for Q3
 
-[to be filled in by scribes]
+
+To define a “happens-before” relation on messages, we start by identifying each message with the event that created it (aka. the send event). The “happens-before” relation between messages correlates to that of events: 
+- If the event that sends message $m_{a}$ happens before the event that sends message $m_b$, then $m_a \rightarrow m_b$ if and only if the event $a \rightarrow b$. 
+- If a process receives $m_a$, and sends $m_2$ then we can say $m_1$ happens before $m_2$.
+- Additionally, when a message is received, it counts as an event on the receiving process, which can influence future send events. This approach ensures consistency in defining causality across both messages and events.
+
 
 ---
 ### Q4 (optional; only do this if you have time)
