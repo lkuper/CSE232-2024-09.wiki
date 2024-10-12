@@ -14,7 +14,11 @@ In Figure 1 of the paper, events `e_12` and `e_13` are message sends, while `e_2
 
 #### Discussion summary for Q1
 
-[to be filled in by scribes]
+In some scenarios, allowing messages to be delivered out of order can be beneficial or acceptable. For example:
+
+- **Applications with built-in ordering mechanisms**: Some systems, such as multi-threaded downloading, use other protocols (like indexed file chunks) to maintain the correct order of data, making message order less critical.
+- **Non-time sensitive events**: In cases where the order doesn't affect the system's correctness, like voting systems where each vote is counted regardless of the order in which it arrives.
+- **Performance-focused systems**: Protocols like UDP prioritize speed over message reliability, accepting out-of-order delivery for real-time performance, such as in media streaming or distributed counting systems where ordering isn't essential.
 
 ### Q2
 
@@ -34,4 +38,12 @@ In section 1.2, the authors write that one application of causality is "determin
 
 #### Discussion summary for Q3
 
-[to be filled in by scribes]
+Causality is critical for determining consistent recovery points in distributed systems because it ensures that the relationships between events, such as message sending and receiving, are respected. If causality is not considered, the following issues may arise:
+
+- **Message Reception Without Send**: A process might record a state where it has received a message, but the sending process hasn't recorded that it sent it. This breaks the logical order, leading to a corrupted state after recovery.
+  
+- **Phantom Messages (Lost or Duplicated Information)**: If snapshots don't capture the causal sequence, recovery might replay operations that weren’t supposed to happen or fail to replay critical ones. This can cause duplicate messages or missed actions, leading to data loss or inconsistencies.
+
+- **Inconsistent Global State**: Without considering causal dependencies, processes may record inconsistent local states. One process might act based on assumptions that aren't reflected in the snapshot, causing system-wide divergence upon recovery.
+
+Causality ensures a coherent system state by guaranteeing that all interdependent actions are recorded in the proper order during snapshot creation for reliable recovery.
