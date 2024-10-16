@@ -8,7 +8,7 @@
 
 ### Q1
 
-*Contributed by former CSE232 student Kyle Oda*
+(question contributed by former CSE232 student Kyle Oda)
 
 CBCAST ensures causal delivery, while ABCAST ensures totally-ordered delivery *and also* causal delivery.  What are some scenarios in which we would prefer to use ABCAST over CBCAST?
 
