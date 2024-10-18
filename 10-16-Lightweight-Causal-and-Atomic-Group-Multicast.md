@@ -2,7 +2,7 @@
 
 ## Paper overview
 
-[to be filled in by scribes]
+This paper addresses the problem of efficiently delivering messages in distributed systems while maintaining causal and total ordering guarantees, which are crucial for ensuring consistency and reliability in group communications. The key contribution is the design of two multicast protocols (CBCAST for causal ordering and ABCAST for total ordering.) These protocols, developed as part of the ISIS toolkit, support virtually synchronous process groups and scale well in systems with multiple overlapping groups. By using vector clocks to track causality and a flush mechanism to manage group changes, the protocols achieve fault-tolerant, ordered message delivery with minimal overhead. However, as the number of groups and processes grows, managing vector clocks could introduce performance challenges.
 
 ## Discussion questions
 
@@ -34,4 +34,8 @@ However, a small optimization to this protocol is possible: you can just increme
 
 #### Discussion summary for Q3
 
-[to be filled in by scribes]
+**(1) Why is this safe to do?**
+It is safe because the delivery condition tells us so! When we deliver a message, the delivery condition says that all of its timestamps, except for that at the sender's index, are less than our own; and that at the sender's index is greater by exactly one! When we take the pointwise max of our VC with the message's VC, we know that our timestamps will win at most indices, so we don't need to change those; only the sender's timestamp value will win, and we only have to add one to obtain it from ours.
+
+**(2) If you don't need to merge the received VC with the local VC, why do you need to bother to include a VC at all?**
+Even if the pointwise maximum computation isn’t required, the VC must still be included in the message because the receiving process needs it to verify causal relationships. The VC allows the receiving process to determine whether the message respects causality and if there are any other pending messages that must be delivered first. It ensures that messages are delivered in the correct causal order and helps guarantee eventual delivery, assuming the system’s liveness properties hold.
