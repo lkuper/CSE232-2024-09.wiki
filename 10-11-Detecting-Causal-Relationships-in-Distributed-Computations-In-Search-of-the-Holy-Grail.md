@@ -1,6 +1,14 @@
 # Discussion for: Reinhard Schwarz and Friedemann Mattern, "Detecting Causal Relationships in Distributed Computations: In Search of the Holy Grail" (_Distributed Computing_, 1994)
 
 ## Paper overview
+Today's discussion explores several critical concepts related to distributed systems, specifically message ordering, causality, and the view change problem. Through questions and examples, the discussion highlights scenarios where out-of-order message delivery might be acceptable, challenges posed by dynamic participation or error events in distributed systems (i.e., participants joining or leaving the system), and the importance of causality in recovery points for ensuring system correctness. 
+
+Out-of-Order Message Delivery: We examined scenarios where allowing out-of-order message delivery could be beneficial. This includes performance optimization in real-time systems (e.g., streaming) where delivering messages as they arrive improves responsiveness, and systems with eventual consistency, where the system can tolerate temporary inconsistencies as long as it reaches a consistent state eventually.
+
+View Changes and Logical Clocks: We discussed how dynamic systems, where participants join or leave, pose challenges for logical clocks like vector clocks, which assume a fixed number of participants. Dynamic membership requires resizing vector clocks and managing historical information. Possible solutions include dynamic vector clocks and hierarchical clocks  to adapt to changing system participants.
+
+Causality in Recovery Points: Causality is critical in determining consistent recovery points for distributed systems. Without considering causality, recovery could capture inconsistent states, such as message receipts without corresponding sends. This could lead to data corruption, phantom messages, or inconsistent system states. Techniques like the Chandy-Lamport Snapshot Algorithm ensure snapshots respect causality, preventing these issues and ensuring a coherent recovery process.
+
 
 [to be filled in by scribes]
 
