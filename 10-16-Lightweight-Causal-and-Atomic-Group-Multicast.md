@@ -14,7 +14,7 @@ CBCAST ensures causal delivery, while ABCAST ensures totally-ordered delivery *a
 
 #### Discussion summary for Q1
 
-[to be filled in by scribes]
+CBCAST ensures causal ordering but may deliver concurrent messages in different orders across nodes. In scenarios requiring a consistent message order, ABCAST is preferred. For example, in a banking system, concurrent transactions must be applied in the same order to ensure consistency. Or, in a group chat, messages like "Let's meet at the coffee shop" and "Let's meet at the library" must be delivered in the same order to all participants to avoid confusion. ABCAST guarantees this total order, making it more suitable for such cases. Last, as a general class of examples, any Lamport-style replicated state machine would benefit from ABCAST, since replicas would typically diverge if their input symbols were applied in different orders.
 
 ### Q2
 
@@ -24,7 +24,9 @@ In the paper, where and how do Birman et al. formalize this definition?  Which a
 
 #### Discussion summary for Q2
 
-[to be filled in by scribes]
+The paper formalizes this definition on page 279 of the publication (page 8 of the PDF). The authors give two properties: a causal ordering property upheld by CBCAST, and a total ordering property upheld additionally by ABCAST. Taken alone, the authors' formalization aligns with the definition we discussed in class, where if any process delivers messages m1 and m2 in a particular order, all other processes must deliver them in the same order. However, there is a difference: in the paper, the definition of ABCAST applies only to messages sent to the same group, adding a constraint that was not explicitly present in our class definition. Additionally, their definition is more formalized with additional restrictions and parameters to account for group membership and message contexts.
+
+On the other hand, the actual total order constructed by ABCAST is stronger than the total order property alone would suggest. Under normal circumstances, this property would admit a delivery order that *disagrees* with the order of send events, as long as the order of delivery is consistent across all processes. The total order constructed by ABCAST, however, enforces that the order of delivery events must correspond with the order of delivery events -- and they are quite clear about this causal total order being one of their contributions! In other words, achieving a "total order" is not the end-all, be-all of message ordering. Sometimes it matters *which* total order you get!
 
 ### Q3
 
