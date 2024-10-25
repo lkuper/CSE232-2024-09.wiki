@@ -36,10 +36,10 @@ The Chandy-Lamport algorithm assumes that channels are FIFO: messages are receiv
 
 [to be filled in by scribes]
 
-### Bonus question Q4 (only if you have time)
+### Bonus question Q4 (optional; only do this if you have time)
 
 In section 3.3 of the paper, Chandy and Lamport say, "The algorithm can be initiated by **one or more** processes, each of which records its state spontaneously, without receiving markers from other processes." (Emphasis mine.)  Consider the example run of the algorithm that we walked through in class last time.  In our example, P1 initiated the algorithm.  Walk through the example and convince yourself that we would still have a consistent snapshot if P2 also independently decided to initiate the algorithm at around the same time.  Why is it important and useful that more than one process can initiate the algorithm at once?
 
-#### Discussion summary for Q4 (only if you have time)
+#### Discussion summary for Q4 (if we get to it)
 
-[to be filled in by scribes]
+[to be filled in by scribes, if we get to it]
