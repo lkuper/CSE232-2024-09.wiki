@@ -1,0 +1,45 @@
+# Discussion for: K. Mani Chandy and Leslie Lamport, "Distributed Snapshots: Determining Global States of Distributed Systems" (TOCS, 1985)
+
+## Paper overview
+
+[to be filled in by scribes]
+
+## Discussion questions
+
+### Q1 (easy warm-up question)
+
+In a complete, terminating run of the Chandy-Lamport algorithm in a system of three processes, how many marker messages will be sent?  In general, in a system of _N_ processes, how many marker messages will be sent in a complete run?
+
+#### Discussion summary for Q1
+
+[to be filled in by scribes]
+
+### Q2
+
+(question contributed by Rachel Park)
+
+In class, a snapshot was considered consistent if given any event e that is in the snapshot, for all events e' such that e' happens before e, e' is also in the snapshot. How does the paper's definition of a consistent global state (pg 70) differ from or relate to this definition? Specifically, the paper includes the number of messages sent and received between channels as part of its definition. How might including this information impact the understanding of a consistent global state?
+
+(Note from Lindsey: in class, our notion of a "consistent snapshot" was really only about the recorded *process* states, and did not take the recorded *channel* states into account.  Chandy and Lamport's notion of a consistent snapshot, however, also takes the recorded *channel* states into account.
+
+The snapshots taken by the C-L algorithm are certainly consistent according to the definition we gave in class.  But since C-L snapshots also contain recorded *channel* states, we ought to be able to say something about how those recorded channel states fit in with the rest of the snapshot.  That is what this question is getting at.)
+
+#### Discussion summary for Q2
+
+[to be filled in by scribes]
+
+### Q3
+
+The Chandy-Lamport algorithm assumes that channels are FIFO: messages are received in the order they are sent.  Both the marker messages of the snapshot algorithm _and_ the application messages of the application being snapshot must travel along these FIFO channels.  Given an example of how a snapshot might "go wrong" if channels were not FIFO, say, if an application message violated the FIFO rule and "crossed over" a marker message in a channel.  (It would be useful to draw a picture.)
+
+#### Discussion summary for Q3
+
+[to be filled in by scribes]
+
+### Bonus question Q4 (only if you have time)
+
+In section 3.3 of the paper, Chandy and Lamport say, "The algorithm can be initiated by **one or more** processes, each of which records its state spontaneously, without receiving markers from other processes." (Emphasis mine.)  Consider the example run of the algorithm that we walked through in class last time.  In our example, P1 initiated the algorithm.  Walk through the example and convince yourself that we would still have a consistent snapshot if P2 also independently decided to initiate the algorithm at around the same time.  Why is it important and useful that more than one process can initiate the algorithm at once?
+
+#### Discussion summary for Q4 (only if you have time)
+
+[to be filled in by scribes]
