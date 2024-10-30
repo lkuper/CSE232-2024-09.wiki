@@ -1,0 +1,43 @@
+# Discussion for: Seth Gilbert and Nancy A. Lynch, "Perspectives on the CAP Theorem" (IEEE Computer, 2012)
+
+## Paper overview
+
+[to be filled in by scribes]
+
+## Discussion questions
+
+### Q1
+
+(question contributed by William Self)
+
+The authors discuss the tradeoffs between safety and liveness in various systems, noting that different types of systems have different requirements and tradeoffs are dependent on the type or segment of the system. I want to know how this tradeoff is played out in different real-world domains. First, can you think of some industry domains where we prioritize safety over liveness, and liveness over safety? Second, how might this tradeoff play out differently in domains like healthcare and financial systems, where both safety & liveness are critical? Are there any modern or industry-specific approaches to tackling that tradeoff for such systems, or must we still make tough compromises based on the CAP theorem?
+
+*Lindsey adds:* In section 4 of the paper, Gilbert and Lynch note, "Different operations may require different levels of consistency and availability." Suppose that you are implementing a social networking app for photo sharing.  What are some operations for which you would want to prioritize consistency?  What are some operations for which you would want to prioritize availability? (If you can't think of any, the [PNUTS paper](https://dl.acm.org/doi/10.14778/1454159.1454167), which Gilbert and Lynch cite, might have some ideas for you.)
+
+#### Discussion summary for Q1
+
+[to be filled in by scribes]
+
+### Q2
+
+This paper frames the tradeoff between consistency and availability in a distributed system as a classic safety/liveness tradeoff.  A few weeks ago, in Waldo et al.'s [A Note on Distributed Computing](https://decomposition.al/CSE232-2024-09/readings/note-distributed-computing.pdf), we read about "soft mounts" and "hard mounts" in the context of NFS:
+
+Soft mounts expose network or server failure to the client program. Read and write operations return a failure status much more often than in the single-system case, and programs written with no allowance for these failures can easily corrupt the files used by the program. In the early days of NFS, system administrators tried to tune various parameters (time-out length, number of retries) to avoid these problems. These efforts failed. Today, soft mounts are seldom used, and when they are used, their use is generally restricted to read-only file systems or special applications.
+
+Hard mounts mean that the application hangs until the server comes back up. This generally prevents a client program from seeing partial failure, but it leads to a malady familiar to users of workstation networks: one server crashes, and many workstations—even those apparently having nothing to do with that server—freeze. Figuring out the chain of causality is very difficult, and even when the cause of the failure can be determined, the individual user can rarely do anything about it but wait. This kind of brittleness can be reduced only with strong policies and network administration aimed at reducing interdependencies. Nonetheless, hard mounts are now almost universal.
+
+Imagine that you need to choose between using soft mounts and hard mounts in a system you are designing.  Compare this tradeoff to the consistency/availability tradeoff.  Which choice seems to prioritize safety, and which choice seems to prioritize liveness?  Why do soft mounts become a more viable choice when data is read-only?
+
+#### Discussion summary for Q2
+
+[to be filled in by scribes]
+
+### Q3
+
+(question contributed by former CSE232 student Yunqian Cheng)
+
+The discussions around CAP in this paper have been surrounding consistancy and availability, however, why is there little discussion about partition tolerance? Is it considered a default that partition will always, eventually happen for a system with parts that communicate with one another with messages? What would a partition tolerant system look like?
+
+#### Discussion summary for Q3
+
+[to be filled in by scribes]
