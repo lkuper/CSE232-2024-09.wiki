@@ -26,7 +26,7 @@ The snapshots taken by the C-L algorithm are certainly consistent according to t
 
 #### Discussion summary for Q2
 
-[to be filled in by scribes]
+The paper includes an extra channel state which is different from only have sender and receiver state. In the paper, the author considered that a channel should receive and send the same amount of messages to keep the “definite = true” condition. The message number that is received along the channel should not exceed the message number that is sent out. The “n>=m” situation happens because the “sending” recording is accurate but the “receiving” recording may be affected by accident so the “receiving” recording has less number than the “sending” recording. Basically, the number of sent messages should be the same as the number of received messages for each process over the channel in the snapshot.
 
 ### Q3
 
