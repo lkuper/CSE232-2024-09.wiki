@@ -34,7 +34,10 @@ The Chandy-Lamport algorithm assumes that channels are FIFO: messages are receiv
 
 #### Discussion summary for Q3
 
-[to be filled in by scribes]
+If channels are non-FIFO in the Chandy-Lamport snapshot algorithm, application messages could "cross over" the snapshot marker messages, leading to an inaccurate snapshot. In the diagram, suppose p1 sends an application message to p2 at event A followed by a marker message to initiate the snapshot. If the channel between p1 and p2 is non-FIFO, the marker could reach p2 first at B, before the application message. This would result in p2 taking a snapshot of its state without recording the application message, effectively "losing" it from the snapshot.
+This reordering misrepresents the global state, as it omits or duplicates messages depending on their arrival order relative to the marker. In real-world applications, such as banking, this could mean missing a money transfer in the snapshot, leading to an incorrect account balance. In voting systems, a vote might be counted extra or missed entirely. The FIFO assumption is crucial to ensure each process's snapshot accurately reflects the true system state at the time of the snapshot initiation.
+
+![chandy-lamport](https://github.com/user-attachments/assets/6dfba171-8b0c-440e-811e-21a7f33917b4)
 
 ### Bonus question Q4 (optional; only do this if you have time)
 
