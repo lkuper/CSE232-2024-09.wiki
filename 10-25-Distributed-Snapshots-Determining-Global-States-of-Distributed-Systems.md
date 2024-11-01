@@ -2,7 +2,7 @@
 
 ## Paper overview
 
-[to be filled in by scribes]
+This fundamental paper written by Chandy and Lamport presents the Chandy-Lamport Snapshot Algorithm, an algorithm for determining and saving the global state of a distributed system at any point in time. This algorithm serves as the basis for processes like deadlock detection, termination detection, and checkpointing. The most fascinating part of this algorithm is that it does not require a synchronized global clock or shared memory. It works by initiating a snapshot from any one process, and sends a marker message to every other process in the system. Processes then initiate snapshots on their own process if it's the first marker message they've seen, or end a snapshot if they have already seen a marker. The other significant contribution is the definition of stable properties, which are system states that persist once true (e.g. deadlock or completion). The snapshot algorithm is presented as a method for stability detection and the resulting snapshots can verify such properties.
 
 ## Discussion questions
 
@@ -12,7 +12,7 @@ In a complete, terminating run of the Chandy-Lamport algorithm in a system of th
 
 #### Discussion summary for Q1
 
-In a complete, terminating run of the C-L algorithm, there will be N * (N - 1) total marker messages sent, which can be written as N^2 as the number of processes approaches infinity. This is true because in the algorithm, every process will send a marker message to every other process in the distributed system. We can also derive this number from the total number of channels in the system as every process must be able to communicate with the other processes. For example, if there are 3 total processes in the system, we will have 3 * (3 - 1) -> 6 total marker messages sent.
+In a complete, terminating run of the C-L algorithm, there will be N * (N - 1) total marker messages sent, which can be written as N^2 as the number of processes approaches infinity. This is true because in the algorithm, every process will send a marker message to every other process in the distributed system. We can also derive this number from the total number of channels in the system as every process must be able to communicate with the other processes. For example, if there are 3 total processes in the system, we will have 3 * (3 - 1), or 6 total marker messages sent, which is also the number of channels in the system.
 
 There was also some discussion on a graph that was not complete, and while in practical applications this would not be a case to consider, theoretically, we can say the number of marker messages is simply the number of edges in that graph. Edges are considered channels, and vertices are considered processes or nodes in the system.
 
