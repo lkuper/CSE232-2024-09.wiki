@@ -12,7 +12,9 @@ In a complete, terminating run of the Chandy-Lamport algorithm in a system of th
 
 #### Discussion summary for Q1
 
-[to be filled in by scribes]
+In a complete, terminating run of the C-L algorithm, there will be N * (N - 1) total marker messages sent, which can be written as N^2 as the number of processes approaches infinity. This is true because in the algorithm, every process will send a marker message to every other process in the distributed system. We can also derive this number from the total number of channels in the system as every process must be able to communicate with the other processes. For example, if there are 3 total processes in the system, we will have 3 * (3 - 1) -> 6 total marker messages sent.
+
+There was also some discussion on a graph that was not complete, and while in practical applications this would not be a case to consider, theoretically, we can say the number of marker messages is simply the number of edges in that graph. Edges are considered channels, and vertices are considered processes or nodes in the system.
 
 ### Q2
 
