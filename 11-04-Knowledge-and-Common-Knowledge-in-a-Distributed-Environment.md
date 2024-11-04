@@ -28,9 +28,9 @@ Suppose you have a distributed system where process P1 is stuck waiting for a me
 
 ### Q3
 
-William and Gurpreet want to find a time to play Street Fighter tonight.  Neither of them wants to play unless the other one will be online too. William sends a message to Gurpreet: “How about 7pm tonight?” David receives (and delivers) the message and responds to Romeo: “Works for me.” Romeo receives and delivers David’s response. Romeo and David both know that they are communicating over an unreliable network where messages can be lost.
+William and Gurpreet want to find a time to play Street Fighter tonight.  Neither of them wants to play unless the other one will be online too. William sends a message to Gurpreet: “How about 7pm tonight?” Gurpreet receives (and delivers) the message and responds to William: “Works for me.” William receives and delivers Gurpreet’s response. William and Gurpreet both know that they are communicating over an unreliable network where messages can be lost.
 
-Does David know for sure that Romeo will be online and ready to play at 5pm?  Does Romeo know for sure that David will be? Explain your reasoning in both cases and relate it to the paper.
+Does Gurpreet know for sure that William will be online and ready to play at 5pm?  Does William know for sure that Gurpreet will be? Explain your reasoning in both cases and relate it to the paper.
 
 #### Discussion summary for Q3
 
