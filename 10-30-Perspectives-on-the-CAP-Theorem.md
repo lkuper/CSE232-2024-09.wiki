@@ -34,7 +34,7 @@ Imagine that you need to choose between using soft mounts and hard mounts in a s
 
 #### Discussion summary for Q2
 
-[to be filled in by scribes]
+Hard mount can be viewed as prioritizing consistency/safety, while soft mount can be viewed as prioritizing availability/liveness. Hard mounts ensure the correctness of the data being read or written, but at the cost of potentially blocking the client for an indefinite amount of time if there is a failure. Soft mounts allow the client to continue operating even if there is a failure, but at the cost of potentially returning incorrect or stale data. Soft mounts are more viable when data is read-only because the client can continue to operate without the risk of corrupting the data, even if the data is stale.
 
 ### Q3
 
