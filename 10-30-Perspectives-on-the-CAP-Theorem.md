@@ -53,4 +53,8 @@ The discussions around CAP in this paper have been surrounding consistancy and a
 
 #### Discussion summary for Q3
 
-[to be filled in by scribes]
+When we talk about "partition tolerance", what we're ultimately assuming is the asynchronous model of distributed systems, in which messages can be arbitrarily delayed or lost entirely. A "partition" is just a way of explaining why messages may get dropped or delayed, but the specific reason doesn't matter as much as the symptoms it causes. Since most distributed systems are designed for a practical setting in which messages *can* be dropped or delayed, those systems must necessarily already tolerate "partitions" to some extent.
+
+A system that doesn't experience partitions, and thus doesn't need to "tolerate" them, must fall into a small handful of cases. Either (1) the deployment environment *does* provide some assurances about message delivery, in which case it isn't a totally-asynchronous setting; (2) coordination amongst nodes isn't necessary for their successful implementation of a service, in which case what we really have is a collection of independent services; or (3) we only have one node to begin with.
+
+If a system assumes that network partitions never occur, but is deployed in an environment where they may in fact occur, then a variety of both liveness and safety failures might occur. One common failure is a "split brain" situation, in which both sides of the partition believe they are in a consistent state, but when the partition heals they discover that they are in mutually inconsistent states. Of course, a possible *liveness* failure is that the system seizes up on some blocking network communication. In other words, such a system might get neither consistency nor availability! This is clearly the worst of all worlds.
