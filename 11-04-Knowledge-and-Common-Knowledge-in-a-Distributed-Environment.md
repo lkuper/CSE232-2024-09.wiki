@@ -2,15 +2,7 @@
 
 ## Paper overview
 
-Since the purpose of a distributed system is to coordinate the implementation of some service across multiple locations in space, a system designer must ensure that this coordination is even possible. In particular, if a process in the system is expected to perform an action under some condition dependent on what the other processes are doing, then the process needs to be able to "know" when that condition becomes true.
-
-Unfortunately, each process can only access its own local state, so processes can only make judgments based on their state and not that of the system as a whole. Halpern and Moses classify "knowledge" of a fact in a system based on whether or not a process can deduce that fact from their own local state.
-
-If a fact can be deduced given only the state at *some* individual participant, it is called "someone-knows knowledge"; if it can be deduced at *each* of the participants, it is called "everyone-knows knowledge". However, if a fact can only be deduced given the state at two or more participants, it is called "distributed knowledge": no single participant can deduce that fact, but nonetheless the system taken *as a whole* can be said to know it.
-
-The authors develop this idea using ideas from modal logic, so that for a fact P, "everyone knows P" is *also* a fact that might be deduced. Then properties like "everyone knows that (everyone knows that (everyone knows that P))" also become forms of knowledge. Finally, an extremely strong form of knowledge, called "common knowledge", is introduced: if P is common knowledge, then "everyone knows ... P" is true for any finite number of repetitions of "everyone knows".
-
-The authors develop two thought experiments -- the muddy children problem and the two generals' (or coordinated attack) problem -- to illustrate the importance and, crucially, *impossibility* of achieving common knowledge in an asynchronous distributed system. The muddy children problem motivates the concept of common knowledge by using it resolve an apparent paradox, whereas the two generals' problem showcases the potential utility of common knowledge in distributed systems even as it proves that non-common knowledge cannot *become* common knowledge in a setting where messages may never be delivered. As a result, the authors establish a strong impossibility result in the field of distributed systems.
+[to be filled in by scribes]
 
 ## Discussion questions
 
