@@ -20,7 +20,16 @@ The authors discuss the tradeoffs between safety and liveness in various systems
 
 #### Discussion summary for Q1
 
-[to be filled in by scribes]
+Some industry domains that prioritize safety over liveness could include but are not limited to:
+- healthcare, planes, nuclear power plants, banking, and self-driving cars--essentially any domain where human life is at stake
+
+Some industry domains that prioritize liveness over safety could include but are not limited to:
+- social media, video streaming, and gaming, where responsiveness and user experience are key
+
+In healthcare and financial systems, balancing safety and liveness is more complex because both are crucial. Healthcare prioritizes safety to protect human life, while financial systems emphasize safety to prevent losses. Modern approaches, such as continuous consistency models (e.g., TACT), allow systems to adjust which properties to prioritize based on the operation's context.
+
+For a photo-sharing social networking app, availability is often prioritized for operations like accessing photos, likes, and comments to ensure a seamless user experience. However, consistency would be prioritized for operations like photo-sharing restrictions (e.g., after blocking a user).
+
 
 ### Q2
 
