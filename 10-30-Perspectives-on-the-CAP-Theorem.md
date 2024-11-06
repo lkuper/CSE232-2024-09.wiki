@@ -2,7 +2,11 @@
 
 ## Paper overview
 
-[to be filled in by scribes]
+In any application domain, we want the strongest possible benefits with the weakest possible costs. However, some desirable sets of benefits are "too good to be true": they're so good that no cost would be sufficient. This is just as true for distributed systems, where we want (C) *correct* behavior and (A) *timely* behavior, even (P) in the presence of external bad behavior. Characterizing the boundary between what we can have and what we can't is an essential task for understanding what kinds of system are feasible.
+
+It turns out that even a relatively well-behaved (but imperfect) environment can force sharp costs on a distributed system design. In this paper, the authors show how, in a network that may experience partitions -- which is to say, messages may be delayed arbitrarily or lost entirely -- it is *impossible* to implement a collective system of machines that both implements a replicated state machine (i.e. behaves as though implemented by a single machine) and eventually responds to every query.
+
+Since most realistic networks may suffer partitions, this discovery -- known as the CAP theorem -- has led to an increased interest in weaker system models and availability properties that *can* coexist under partitions. For instance, content-delivery networks (CDNs) and conflict-free replicated data types (CRDTs) typically do not need to export such a stringent consistency model to ensure correct client behavior. On the other hand, clients of services like Chubby (a distributed solution to the mutual exclusion problem) absolutely require the strongest guarantees, so they sacrifice availability and assume (or are deployed in settings where) partitions occur rarely.
 
 ## Discussion questions
 
