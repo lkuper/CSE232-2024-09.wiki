@@ -24,7 +24,10 @@ Suppose you have a distributed system where process P1 is stuck waiting for a me
 
 #### Discussion summary for Q2
 
-[to be filled in by scribes]
+The knowledge level is "D" for P1, P2, and P3 are deadlock. This knowledge exists in the system but no one notices it.
+If P4 knows this knowledge, the knowledge level upgrades to "S". Only one person in the system notices the knowledge.
+If P4 broadcasts the knowledge, the knowledge level upgrade to "E". Everyone in the system knows the knowledge.
+However, this knowledge can not become the common knowledge which is the "C" knowledge level. P4 can send a message to each of P1, P2, and P3 to ensure they know the knowledge. They have a chance to respond to it or not. For those who respond, they also need to ensure that the response is received for P4. Then they will send messages for the response and wait for a response. This behavior creates an infinite loop so that the "E" knowledge can not upgrade to "C" knowledge.
 
 ### Q3
 
