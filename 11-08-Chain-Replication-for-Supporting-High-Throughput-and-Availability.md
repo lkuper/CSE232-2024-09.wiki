@@ -2,7 +2,7 @@
 
 ## Paper overview
 
-
+In a distributed system, people want data to be stored safely so that when one copy is damaged by accident they still have a method to recover it. This paper introduces a new replication strategy named "chain replication". The 
 
 ## Discussion questions
 
