@@ -2,7 +2,7 @@
 
 ## Paper overview
 
-In a distributed system, people want data to be stored safely so that when one copy is damaged by accident they still have a method to recover it. This paper introduces a new replication strategy named "chain replication". For the "read" command, it is only executed in a tail and for the "update" command, it is executed from a head to a tail in sequence. Compared with the primary/backup strategy, chain replication achieves high availability, high throughput, and strong consistency. In the later sections, authors used experiments to prove that the chain replication has high availability, throughput, and consistency.
+In a distributed system, people want data to be stored safely so that when one copy is damaged by accident they still have a method to recover it. This paper introduces a new replication strategy named "chain replication". For the "read" operation, it is only executed in a tail and for the "update" operation, it is executed from a head to a tail in sequence. This behavior makes it work like a chain. Compared with the primary/backup strategy, chain replication achieves high availability, high throughput, and strong consistency. In the early sections, authors detailly described how to implement the chain replication protocol and cope with failure. In the later sections, the authors used experiments to prove that chain replication has high availability, throughput, and consistency.
 
 ## Discussion questions
 
