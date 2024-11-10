@@ -2,7 +2,7 @@
 
 ## Paper overview
 
-[to be filled in by scribes]
+
 
 ## Discussion questions
 
@@ -20,7 +20,7 @@ The paper says, "Our current prototype is intended primarily for use in relative
 
 #### Discussion summary for Q2
 
-[to be filled in by scribes]
+In the paper, homogeneous LAN clusters imply that the LAN cluster should have low physical latency between each node. An obvious feature of the chain replication is "updating" executing in sequence from head to tail. All the delays from each node will add up. If we ignore the calculation time, the delay is mainly from transferring signals from one node to the next. If a LAN cluster is heterogeneous, the overall responding time is too long. For instance, if one node is located in Japan and another in the U.S., the minimum delay is around 30ms. Therefore, homogeneous means low physical latency.
 
 ### Q3
 
