@@ -2,7 +2,7 @@
 
 ## Paper overview
 
-[to be filled in by scribes]
+The paper introduces "knowledge" instead of "casual" to express how much information a processor knows in a distributed system. The paper introduces a hierarchy knowledge level to show the state of a processor. Knowledge always starts from the lowest level and can be upgraded once something happens in the distributed system. The authors point out that no matter what effort a system makes, it can not upgrade knowledge to "common knowledge". The authors used "The muddy children puzzle" and "Coordinated Attack Revisited" examples to show that only an ideal arbiter can let all processors know one knowledge simultaneously.
 
 ## Discussion questions
 
