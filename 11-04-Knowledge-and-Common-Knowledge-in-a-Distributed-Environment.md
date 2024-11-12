@@ -14,7 +14,11 @@ Can you think of another situation (in distributed systems or in real life) wher
 
 #### Discussion summary for Q1
 
-[to be filled in by scribes]
+The father’s announcement makes it common knowledge that at least one child has mud on their head. Even though each child may have had “everyone knows” about the mud, “common knowledge” is defined as everyone now knows that everyone else knows. In essence, every child now has the same level of awareness about the mud facts, and they know that every child has the same level of awareness.
+
+One real world example might be a zoom meeting. For example, participants in a meeting may not know the criteria to begin the meeting or who must be present. They may have an idea based on the list of attendees, but that only goes as far as becoming "everyone knows" knowledge. This knowledge becomes "common knowledge," when the host of the meeting makes an official announcement that all required attendees have arrived and the meeting can officially begin.
+
+Another example may be a cryptocurrency ledger. When two individuals participate in a blockchain transaction, only the 2 individuals have a level of "everyone knows" knowledge. However, when the ledger is posted at the end of the day, that information becomes public, even for people that were not involved in the original transaction. So, that now becomes "common knowledge."
 
 ### Q2
 
