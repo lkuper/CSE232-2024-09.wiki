@@ -37,4 +37,8 @@ Does Gurpreet know for sure that William will be online and ready to play at 7pm
 
 #### Discussion summary for Q3
 
-[to be filled in by scribes]
+The answer to the first question is no, Gurpreet does not know for sure that William will be online and ready to play at 7pm. This is because even though William received Gurpreet's response, he has no confirmation that his original message was actually delivered to Gurpreet, and that that is the message Gurpreet is responding to. This is a case of distributed knowledge, or the weakest form of knowledge in a distributed system.
+
+The answer to the second question is also no, William does not know for sure that Gurpreet will be online. William does receive and deliver Gurpreet's response, but William has no confirmation that his original message was received and delivered by Gurpreet. So both people at this point have sent messages communicating their intent to play Street Fighter, but they don't know that the other person has received and delivered all of their messages, and they don't actually know for sure what the other person has and has not seen. So, this would be a case of everyone knows, to the degree of total number of messages sent.
+
+We can actually never get to the level of common knowledge in this system because neither William nor Gurpreet can view the system from a god-like perspective. We can increase the verbosity of our "everyone knows" knowledge level with each additional message we send, but can't actually move higher in the knowledge hierarchy.
