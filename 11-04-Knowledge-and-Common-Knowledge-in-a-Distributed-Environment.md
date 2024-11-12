@@ -24,10 +24,15 @@ Suppose you have a distributed system where process P1 is stuck waiting for a me
 
 #### Discussion summary for Q2
 
-The knowledge level is "D" for P1, P2, and P3 are deadlock. This knowledge exists in the system but no one notices it.
-If P4 knows this knowledge, the knowledge level upgrades to "S". Only one person in the system notices the knowledge.
-If P4 broadcasts the knowledge, the knowledge level upgrade to "E". Everyone in the system knows the knowledge.
+The knowledge level is "D" for P1, P2, and P3 are deadlock. This knowledge exists in the system but no one notices it. We can only glean distributed knowledge from looking at the distributed system as a whole.
+
+If P4 knows this knowledge, the knowledge level upgrades to "S". Only one person in the system notices the knowledge. P4 would be the "someone knows" process that discovers that the other processes in the system are deadlocked.
+
+If P4 broadcasts the knowledge, the knowledge level upgrade to "E". Everyone in the system knows the knowledge. P4 makes the announcement, and P1, P2, and P3 now know they are deadlocked, but they do not know that the other processes also received the same announcement. So, this knowledge becomes "everyone knows."
+
 However, this knowledge can not become the common knowledge which is the "C" knowledge level. P4 can send a message to each of P1, P2, and P3 to ensure they know the knowledge. They have a chance to respond to it or not. For those who respond, they also need to ensure that the response is received for P4. Then they will send messages for the response and wait for a response. This behavior creates an infinite loop so that the "E" knowledge can not upgrade to "C" knowledge.
+
+This knowledge only becomes common knowledge if we have a reliable broadcast message with some additional message or metadata that communicates that the other processes have received the same announcement. Getting to a "common knowledge" level is unrealistic as all real-world systems have some level of unreliability.
 
 ### Q3
 
