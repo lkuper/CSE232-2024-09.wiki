@@ -8,11 +8,15 @@ In a distributed system, people want data to be stored safely so that when one c
 
 ### Q1
 
-Figure 2 of the [RADOS paper](https://ceph.io/assets/pdfs/weil-rados-pdsw07.pdf) illustrates a replication technique called *splay replication*, used in the RADOS storage service, which is a kind of hybrid of primary-backup replication and chain replication. How does splay replication differ from both chain replication and primary-backup replication?  What advantage does it offer?  Is there a downside?
+Figure 2 of the [RADOS paper](https://ceph.io/assets/pdfs/weil-rados-pdsw07.pdf) illustrates a replication technique called *splay replication*, used in the RADOS storage service, which is a kind of hybrid of primary-backup replication and chain replication. How does splay replication differ from both chain replication and primary backup replication?  What advantage does it offer?  Is there a downside?
 
 #### Discussion summary for Q1
 
-[to be filled in by scribes]
+Splay replication differs from both chain replication and primary backup replication by distributing updates across multiple replicas in parallel rather than sequentially. In chain replication, updates are processed one after another down a chain, while in primary backup replication, a single primary handles updates before propagating them to backups. Splay replication spreads the update load more evenly across replicas, reducing reliance on any single node.
+
+The main advantage of splay replication is that it offers lower write latency compared to chain replication since updates can be processed in parallel, reducing the bottlenecks associated with sequential processing. It also improves scalability and fault tolerance by balancing the load and reducing the impact of any single-node failure.
+
+However, the downside is that this parallel approach introduces complexity in maintaining consistency, as updates can arrive at different replicas concurrently, leading to potential conflicts. It may not guarantee the same level of strong consistency as chain replication, particularly in systems with a high rate of updates, potentially resulting in weaker consistency under certain conditions. Additionally, the added communication overhead of coordinating updates across multiple nodes can impact bandwidth usage and overall system efficiency.
 
 ### Q2
 
