@@ -34,7 +34,14 @@ This paper describes how the tail node serves all read operations to maintain li
 
 #### Discussion summary for Q3
 
-[to be filled in by scribes]
+**Why is it important for the tail node to handle all read requests, and how does this contribute to the consistency guarantees offered by Chain Replication**
+
+The tail node serves all read requests to ensure linearizability, as it holds the latest, fully updated state after all prior updates have propagated down the chain. This approach guarantees that all reads reflect the most recent completed updates, maintaining strong consistency.
+
+**Would it be possible for other nodes in the chain to handle reads without compromising these guarantees?**
+
+No, allowing other nodes to handle reads could result in stale data being served, as intermediate nodes may not yet reflect the latest updates, thus compromising linearizability and consistency.
+
 
 ### Q4 (optional; if you have time)
 
@@ -48,4 +55,10 @@ Under what circumstances do you think passive replication would be better?  Unde
 
 #### Discussion summary for Q4 (optional; if we get to it)
 
-[to be filled in by scribes, if we get to it]
+**Under what circumstances do you think passive replication would be better?**
+
+Passive replication is better in environments with limited computational resources or when operations are complex and costly to compute. By computing the result once at the head, it minimizes redundant computations across replicas. It also reduces potential inconsistencies due to non-deterministic operations since only the final state is forwarded.
+
+**Under what circumstances would active replication be better?**
+
+Active replication is better in low-latency, high-bandwidth environments where replicas can independently compute updates quickly. It ensures fault tolerance by allowing replicas to operate independently of the head and is advantageous for deterministic operations where consistency can be maintained across replicas.
