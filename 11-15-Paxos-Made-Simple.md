@@ -16,7 +16,7 @@ considered so hard to understand that it warranted a simpler rewrite?
 
 #### Discussion summary for Q1
 
-[to be filled in by scribes]
+The original Paxos paper, The Part-Time Parliament, was considered difficult to understand because it relied heavily on narrative and storytelling, representing Paxos as a group of islands governed by a part-time parliament. This approach distracted from the core algorithm and made the content harder to follow. The paper prioritized theoretical correctness, using complex proofs and fictional characters rather than objective variables, which added to the confusion for readers without a strong background in discrete math. Furthermore, the extensive use of Greek letters, symbols, and terminology, as well as names that were difficult to pronounce, compounded the difficulty. Additionally, readers felt that the paper’s length and lack of an initial summary or clear explanation of the algorithm made it harder to extract the key ideas, leaving them feeling lost in the metaphor rather than understanding the conceptual contributions.
 
 ### Q2
 
