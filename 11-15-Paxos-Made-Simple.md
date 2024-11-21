@@ -26,20 +26,19 @@ In section 2.4 of the paper, Lamport writes, "It’s easy to construct a scenari
 
 This type of scenario where two proposers are competing to obtain a consensus from the acceptors can happen in the following manner:
 
-    * Let P1 and P2 be two proposers trying to achieve a consensus through an acceptor A1
-
-    * P1 sends a prepare(3) message to A1, to which A1 responds with promise(3), now A1 has promised to ignore messages with a number lower than 3.
-    *Now before P1 can send the accept(3, ‘true’) message to A1, another proposer P2 sends a message prepare(2) which is ignored by A1 since 2 < 3.
-Since P2’s previous message was ignored, now P2 sends a new prepare message prepare(4) with a higher proposal number than before, this time since 4 > 3, the acceptor A1 does not ignore the message, and replies with promise(4), and P2 now prepares to send the accept(4, ‘true’) message.
-    *But again before P2 can send this accept message to A1, P1 sends its accept(3, ‘true’) message to A1 but now since 3 < 4, this message gets ignored as promised by A1. So, since P1 does not get an acknowledgement from A1, due to this it restarts its process again by sending a new prepare message with a higher proposal number than before prepare(5, ‘true’).
-    *Now, again since 5 > 4 (earlier promised number by A1), A1 promises to ignore messages with proposal number less than 5. Now when P2 sends it an accept message as accept(4, ‘true’) it gets ignored by A1 since 4 < 5, and now P2 restarts the process again by incrementing the proposal number to 6, and sends a prepared message prepare(6, ‘true’) to A1.
-    *The above steps would continue infinitely as none of the proposers would be able to reach the acceptance phase and achieve consensus, since the other proposer would force it restart its consensus process all over again.
+* Let P1 and P2 be two proposers trying to achieve a consensus through an acceptor A1
+* P1 sends a prepare(3) message to A1, to which A1 responds with promise(3), now A1 has promised to ignore messages with a number lower than 3.
+* Now before P1 can send the accept(3, ‘true’) message to A1, another proposer P2 sends a message prepare(2) which is ignored by A1 since 2 < 3.
+* Since P2’s previous message was ignored, now P2 sends a new prepare message prepare(4) with a higher proposal number than before, this time since 4 > 3, the acceptor A1 does not ignore the message, and replies with promise(4), and P2 now prepares to send the accept(4, ‘true’) message.
+* But again before P2 can send this accept message to A1, P1 sends its accept(3, ‘true’) message to A1 but now since 3 < 4, this message gets ignored as promised by A1. So, since P1 does not get an acknowledgement from A1, due to this it restarts its process again by sending a new prepare message with a higher proposal number than before prepare(5, ‘true’).
+* Now, again since 5 > 4 (earlier promised number by A1), A1 promises to ignore messages with proposal number less than 5. Now when P2 sends it an accept message as accept(4, ‘true’) it gets ignored by A1 since 4 < 5, and now P2 restarts the process again by incrementing the proposal number to 6, and sends a prepared message prepare(6, ‘true’) to A1.
+* The above steps would continue infinitely as none of the proposers would be able to reach the acceptance phase and achieve consensus, since the other proposer would force it restart its consensus process all over again.
 
 During the discussions three groups came up with 3 diagrams representing the above scenario as follows (some of these diagrams involve more than 1 acceptors however the set of events leading to the infinite set of prepare messages by proposers is overall similar):
 
-![Diagram_1](https://drive.google.com/file/d/1AKQ7yJ6I93zx5wdchPDHbOZnSAJWKrkY/view?usp=drive_link)
-![Diagram_2](https://drive.google.com/file/d/19sH9xNr4Gek6QtKoUk3fEwEs8aNqEgUy/view?usp=drive_link)
-![Diagram_3](https://drive.google.com/file/d/1VADndDoe5nIKe6aBCXOUQIGs4DL2bq6Q/view?usp=drive_link)
+![Diagram_1](https://drive.google.com/uc?id=1AKQ7yJ6I93zx5wdchPDHbOZnSAJWKrkY)
+![Diagram_2](https://drive.google.com/uc?id=19sH9xNr4Gek6QtKoUk3fEwEs8aNqEgUy)
+![Diagram_3](https://drive.google.com/uc?id=1VADndDoe5nIKe6aBCXOUQIGs4DL2bq6Q)
 
 ### Q3
 
