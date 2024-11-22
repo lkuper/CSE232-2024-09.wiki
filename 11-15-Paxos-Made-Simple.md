@@ -2,7 +2,9 @@
 
 ## Paper overview
 
-[to be filled in by scribes]
+When implementing a replicated state machine, it is critical that every replica agrees on the order and content of every step taken by that machine. Some solutions to this problem (like the one described by Leslie Lamport in his original paper on logical clocks and replicated state machines) allow all replicas to commit actions to be performed by the machine, and only coordinate the order of application of those actions. However, it is then impossible for one replica to rescind an action if it discovers that an incompatible or undesirable action from another replica has been ordered earlier than its action.
+
+This paper (also written by Lamport!) recapitulates an alternative approach (the titular Paxos algorithm) to replicated state machines that avoids this problem. Paxos is built on top of a core "synod" consensus algorithm (although the name “Paxos” tends to refer to core as well as the replicated ledger built atop it), avoiding this issue by ensuring that, of all of the proposed actions, at most one of them is chosen during any individual round of proposals. Unfortunately, this algorithm has historically been seen as complex, difficult to understand, and -- most critically -- difficult to implement correctly. As a result, this paper attempts to explain Paxos "in plain English" in order to appeal to a broader audience.
 
 ## Discussion questions
 
@@ -60,4 +62,4 @@ In the preparation phase of the Paxos Algorithm, what if a proposer fails right 
 
 #### Discussion summary for Q4 (optional; if we get to it)
 
-[to be filled in by scribes, if we get to it]
+If a proposer fails right before it receives all the promises, safety isn’t impacted (doing nothing is always safe), but liveness may suffer. If another proposer comes along and makes a proposal, it will learn about the ongoing proposal and potentially just choose a higher proposal number, allowing the protocol to continue. If the distinguished proposer fails, however, we now have the problem of distinguishing another proposer.
