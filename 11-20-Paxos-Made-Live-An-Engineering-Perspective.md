@@ -23,7 +23,7 @@ Section 6.2 of the paper describes a "database consistency check" and various
 
 #### Discussion summary for Q2
 
-[to be filled in by scribes]
+A "consistency check" was necessary due to factors beyond its crash/omission fault model. These include Byzantine faults, such as hardware corruption, memory errors, or illegal memory access, which can arise from random hardware failures or errant code in the codebase. Additionally, human errors, like unresolved dependencies, and implementation bugs can lead to inconsistency incidents. Practical adaptations, such as interactions with external code or shared memory, may also introduce errors. In one incident, an operator error caused an issue, while in another, replaying the faulty replica’s log showed consistency, suggesting random hardware memory corruption. To mitigate issues, the system now maintains a database of checksums and verifies each database access against it.
 
 ### Q3
 
