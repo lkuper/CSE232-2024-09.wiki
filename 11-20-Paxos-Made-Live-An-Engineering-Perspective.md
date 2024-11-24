@@ -16,6 +16,14 @@ In section 4, the authors use slightly different terminology from "Paxos Made Si
 
 [to be filled in by scribes]
 
+The terminology in the paper differs slightly but maps directly to concepts in “Paxos Made Simple”:
+Coordinator = Proposer. While “Paxos Made Simple” uses “proposer,” this paper refers to it as the “coordinator.” The coordinator initiates proposal rounds.
+Sequence Number = Proposal Number. The “sequence number” mentioned in the paper aligns with the “proposal number” in “Paxos Made Simple.”
+Replicas = Paxos Nodes (including Proposers, Acceptors, Learners). In the paper, replicas take on multiple roles, with one elected as the coordinator.
+Propose Message = Prepare Message. This terminology shift reflects a similar operation in phase one of Paxos.
+Commit Message = Learn Message. The commit message in the paper signals the conclusion of consensus and is equivalent to the learn message in Paxos.
+Explicit Reject. The paper introduces a “reject” message that is more explicit than Paxos’ “ignore” behavior for invalid proposals. This helps proposers recover faster by avoiding timeouts.
+
 ### Q2
 
 Section 6.2 of the paper describes a "database consistency check" and various
