@@ -46,9 +46,7 @@ Cons:
 - Adds maintenance overhead for the DSL and its compiler.
 - Sacrifices generality, making it harder to integrate with other systems or adapt to changes.
 - Updates to the DSL and compiler are labor-intensive.
-- No experimental comparison with direct C++ implementation, making the benefits less objectively convincing.
-
-While the authors provide anecdotal evidence supporting their approach, the lack of quantitative data limits how compelling their claims are.
+No experimental comparison with direct C++ implementation, making the benefits less objectively convincing. While the authors provide anecdotal evidence supporting their approach, the lack of quantitative data limits how compelling their claims are.
 
 ### Q4 (optional; if you have time)
 
