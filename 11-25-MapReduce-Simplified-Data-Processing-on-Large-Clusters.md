@@ -12,7 +12,13 @@ Section 3.3 of the paper discusses how MapReduce handles crash faults.  When dis
 
 #### Discussion summary for Q1
 
-[to be filled in by scribes]
+Having only one dedicated master node could make sense in following case, if there is only one master node, the probability of this one node failing can be less than that of a worker node failing which are more in number, particularly if we are able to control the conditions of the test environment / data center such that they make failure of a more important node less likely than that of a less important node. 
+
+However, if the test environment is realistic and less controlled, each node worker or master has the same amount of probability of failure since they have also have similar hardware, and are indistinguishable from each other, they only play different roles in this scenario it would not make sense to have a single dedicated node as master as it is equally likely to fail as the worker nodes.
+
+Having a single master node does seem to contradict the understanding of fault tolerance we have made so far, particularly from the Chain replication and Paxos protocol where we saw:
+    having multiple replicas ~ improved fault tolerance
+So in this case having only a single master alone could lead to a significant weakness in the implementation as it could expose the algorithm to single point failure even though the cost of recomputing MapReduce operation again after failure is cheap.
 
 ### Q2
 
@@ -22,7 +28,12 @@ Why does MapReduce re-execute failed tasks rather than checkpointing intermediat
 
 #### Discussion summary for Q2
 
-[to be filled in by scribes]
+Re-execution of failed task would be better than checkpointing due to following reasons:
+* It is simpler to re-execute failed tasks compared to continuing from checkpoint stored in memory or at master, as it would require additional implementation changes to reload and restart execution from checkpoint.
+* The map workers work and store results to their local memory or disk. If a machine fails, that memory is also inaccessible along with the machine to other machines in the network including master, so checkpointing would fail to recover the recent state from the memory. This could be handled by writing to a global memory in map phase (similar to reduce) however it would require additional code and protocol changes to make this work, and since all the writes to global memory would be over a network the whole process would also be slower.
+* Also, loading checkpoints and resuming executions from checkpoint could also increase the chances of bugs in MapReduce.
+* Re-execution of failed tasks at nodes uses less memory since the worker doesn’t need to store the checkpoints locally or globally. 
+* Each master knows what data was allocated and was stored in GFS thus it is quite easier for the master to send the data back to the worker for re-execution as easily as sending a message out to the workers.
 
 ### Q3
 
@@ -44,3 +55,7 @@ The distributed MapReduce system described in this paper requires a fair amount 
 
 [to be filled in by scribes, if we get to it]
 
+
+***
+
+***
