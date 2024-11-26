@@ -29,6 +29,7 @@ Why does MapReduce re-execute failed tasks rather than checkpointing intermediat
 #### Discussion summary for Q2
 
 Re-execution of failed task would be better than checkpointing due to following reasons:
+* Re-execution of failed tasks is only required for map workers since they do not write data to global memory.
 * It is simpler to re-execute failed tasks compared to continuing from checkpoint stored in memory or at master, as it would require additional implementation changes to reload and restart execution from checkpoint.
 * The map workers work and store results to their local memory or disk. If a machine fails, that memory is also inaccessible along with the machine to other machines in the network including master, so checkpointing would fail to recover the recent state from the memory. This could be handled by writing to a global memory in map phase (similar to reduce) however it would require additional code and protocol changes to make this work, and since all the writes to global memory would be over a network the whole process would also be slower.
 * Also, loading checkpoints and resuming executions from checkpoint could also increase the chances of bugs in MapReduce.
