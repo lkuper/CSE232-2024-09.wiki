@@ -42,7 +42,11 @@ Sorting with MapReduce seems to require very little code.  The paper explains th
 
 #### Discussion summary for Q3
 
-[to be filled in by scribes]
+The MapReduce is able to sort large amounts of data with very little code and efficiently due to the following two methods:
+1. Sorting Keys: The three-line map function extracts a 10 byte sorting key from a text line and emits the key and the original text line as the intermediate key/value pair.
+2. Shuffling: This process groups all the intermdediate key/value pairs' values with the corresponding keys. Similar to merge sort, the shuffling process moves the values into the correct "buckets"
+
+In conclusion, the MapReduce splits up the sorting process into smaller tasks and distributes it among the reduce workers. Since each reduce worker is only responsible for a small portion of the data, the sorting process can be done in parallel and efficiently.
 
 ### Q4 (optional; if you have time)
 
@@ -54,7 +58,9 @@ The distributed MapReduce system described in this paper requires a fair amount 
 
 #### Discussion summary for Q4 (optional; if we get to it)
 
-[to be filled in by scribes, if we get to it]
+Sequential execution is more efficient than MapReduce with only one map worker and one reduce worker. MapReduce includes overhead to store the intermediate data and requires reduce workers to make remote memory accesses to the map worker's local memory. However, having one map worker and one reduce worker could be useful in scenarios if it could stream the results as they are computed.
+
+The dataset needs to be larger than the memory of a single machine to make the MapReduce System worth using. If all the data could fit on one machine, it would be silly to split it up into different machines. Each map and reduce worker needs to have several large enough chunks of data to work on. 
 
 
 ***
